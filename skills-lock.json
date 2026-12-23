@@ -1,0 +1,201 @@
+{
+  "skills": {
+    "aframe-webxr": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "745296c5a74e224260fceebf81755d6f3284cc0297299e33c403f4e53d49500e",
+      "skillPath": ".claude/skills/aframe-webxr/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "animated-component-libraries": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "2f526187229349d291cc682ec953ec57ba35c3f2fef6553cfde6ffb91e440514",
+      "skillPath": ".claude/skills/animated-component-libraries/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "animejs": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "44f9ade0880f61041c326738b3fc39dc06887f9384fc8cf344c62503c8187f21",
+      "skillPath": ".claude/skills/animejs/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "babylonjs-engine": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "989417e889df1fbc3749f0f996eebc12c392d0314fea3a385ee0b61abfdba6f5",
+      "skillPath": ".claude/skills/babylonjs-engine/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "barba-js": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "ee871c54752e84dfe5e01b1b4ad6812d7f281b53819d720abc939624964432f8",
+      "skillPath": ".claude/skills/barba-js/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "blender-web-pipeline": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "a9e57513f74a0883f590a456d4fd4d1ecbb1420331188ee883500bf8dbd3f8b8",
+      "skillPath": ".claude/skills/blender-web-pipeline/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "10d2eccd5795f0d825df997898e88cd016f6f53227da1e757939e92d82b54430",
+      "skillPath": ".claude/skills/gsap-scrolltrigger/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "skillPath": ".agents/skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "lightweight-3d-effects": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "055ee1819fdea067337076c54bd378c38ab48c7c43f4bc9a78aa6c479b6cebb6",
+      "skillPath": ".claude/skills/lightweight-3d-effects/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "locomotive-scroll": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "c5d1ce3f60f2f090d23bd1db3aba64771770f1c76e8b9cad15af049b49dd76e8",
+      "skillPath": ".claude/skills/locomotive-scroll/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "lottie-animations": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "fd15f9bdf4fc749b57dd0179e2a2a8b2b98eb6245375bac10f28da0ecc9ac1e1",
+      "skillPath": ".claude/skills/lottie-animations/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "modern-web-design": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "53699f8407228421027c32879e181a8257c9ce2fd2dc1f536fdbd668f724f0d0",
+      "skillPath": ".claude/skills/modern-web-design/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "motion-framer": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "2e05ad07a17ba0a77a65653e2e6994ca33e6e59cff0a3a09fcd45d6a4976a6ea",
+      "skillPath": ".claude/skills/motion-framer/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "pixijs-2d": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "42de8dbd49fa5a43377230ad2297f49947de390df54ee03dae389cc92ebafb1d",
+      "skillPath": ".claude/skills/pixijs-2d/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "playcanvas-engine": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "f7dfb20517fb388cccce8f9da36f8892fa9af7f235013ab572cc1fa59d58851b",
+      "skillPath": ".claude/skills/playcanvas-engine/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "react-spring-physics": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "62fefe6d8415029918493525a1ae26eefcb581a7e6a50a7d0cfc0049383f6f33",
+      "skillPath": ".claude/skills/react-spring-physics/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "react-three-fiber": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "b459a2f891d1d93032e6c69a11f9bced82a27044ee89122f540fdb9de39d900e",
+      "skillPath": ".claude/skills/react-three-fiber/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "rive-interactive": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "209caf217ba29fc4dce30abdf1b71252ea4781040bdf17d9121923adf759eb2f",
+      "skillPath": ".claude/skills/rive-interactive/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "scroll-reveal-libraries": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "8a4c8747b4b0181fff11c365150bdcb2ee68b68673761046b768e2f6877fec87",
+      "skillPath": ".claude/skills/scroll-reveal-libraries/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "9c453c813ef56e0be002d94fcfb66acf9786ddd5cfbdfd1958d4dc343b9b7d85",
+      "skillPath": ".claude/skills/skill-creator/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "spline-interactive": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "3b76bd078d732b911e7bccfe96dd3f0a965440fab3cda5a14ce643b0f54d2f47",
+      "skillPath": ".claude/skills/spline-interactive/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "substance-3d-texturing": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "7d70efa36425994696221471aef2cfad0540d93bc6aa2bab7fa525715d27befe",
+      "skillPath": ".claude/skills/substance-3d-texturing/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "supabase": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
+      "skillPath": "skills/supabase/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-webgl": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "30fd8428b0c7eff6a725a42a9aee9c39e3c319cd95f2557a1bbbe8ade1baefb3",
+      "skillPath": ".claude/skills/threejs-webgl/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "1278bb1015513bf76eead72ee7ef477a810a79e150dfc1f28bc99449294c2654",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "computedHash": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+      "skillPath": ".agents/skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github"
+    },
+    "web3d-integration-patterns": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "7955433c872ee18a3deebec879aa79d1057a660fc2f9a78fa9ca0f6e002cbef7",
+      "skillPath": ".claude/skills/web3d-integration-patterns/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

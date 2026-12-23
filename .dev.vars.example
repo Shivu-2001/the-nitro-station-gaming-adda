@@ -1,0 +1,6 @@
+# Local Wrangler secrets template for `npm run cf:dev`
+# Copy to `.dev.vars` (never commit `.dev.vars`).
+
+# Origin URL of your running Node.js Express 5 backend (e.g. http://localhost:3000)
+BACKEND_ORIGIN="http://localhost:3000"
+ENVIRONMENT="development"

@@ -1,0 +1,1081 @@
+/* Hallmark · checked: 2026-12-10 · genre: atmospheric · built: the project · redesign: polish · v2.0.0
+ * critique: Replaced raw hex utilities, transition-all, tracked-caps eyebrows, middle-dot meta strings, and two-tone display splits with an OKLCH dark architectural token system, single-ink headings, sentence-case UI labels, and GPU-safe transitions while preserving brand identity, booking flows, 3D spatial audio, and PS5 DualSense haptics.
+ * waived: 4 (SpotlightCard uses outer 1px hairline border wrapper to render orbiting border beam without card-in-card nesting) · 18 (ambient equalizer bars and subtle shimmer beam pause under prefers-reduced-motion) */
+@import "tailwindcss";
+
+/* ============================================================================
+   THE NITRO STATION — HALLMARK OKLCH DARK ARCHITECTURAL TOKEN SYSTEM
+   Anchor hue: 252° deep obsidian-slate ground with stepped lightness elevation
+   Accent signal: Nitro Amber (72°), Motorsport Ember (44°), Spatial Cyan (224°)
+   ============================================================================ */
+
+@theme static {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Stepped dark surface ladder (+3.4% to +4% lightness per tier; never #000) */
+  --color-paper: oklch(11.8% 0.014 252);
+  --color-paper-2: oklch(15.2% 0.017 252);
+  --color-paper-3: oklch(19.2% 0.02 252);
+  --color-paper-4: oklch(23.5% 0.022 252);
+
+  /* Anchor-tinted ink hierarchy (never #fff; >= 4.5:1 on paper, paper-2 & paper-3) */
+  --color-ink: oklch(95% 0.008 248);
+  --color-ink-2: oklch(84% 0.013 248);
+  --color-muted: oklch(73.5% 0.016 248);
+
+  /* Hairlines & control edges */
+  --color-rule: oklch(28.5% 0.02 250);
+  --color-rule-strong: oklch(37% 0.024 250);
+
+  /* Brand signals (OKLCH calibrated for dark ground legibility) */
+  --color-accent: oklch(77% 0.155 72);
+  --color-accent-bright: oklch(83% 0.15 78);
+  --color-accent-ink: oklch(11.8% 0.014 252);
+  --color-ember: oklch(68% 0.175 44);
+  --color-ember-ink: oklch(96.5% 0.006 80);
+  --color-cyan: oklch(77% 0.13 224);
+  --color-cobalt: oklch(66% 0.16 248);
+  --color-cyan-bright: oklch(84% 0.115 220);
+  --color-cyan-ink: oklch(11.8% 0.014 252);
+  --color-focus: oklch(77% 0.13 224);
+
+  /* Legacy aliases mapped to OKLCH tokens for shared modals & admin */
+  --color-abyss: var(--color-paper);
+  --color-midnight: var(--color-paper-2);
+  --color-gunmetal: var(--color-paper-3);
+  --color-steel: var(--color-paper-2);
+  --color-titanium: var(--color-rule);
+  --color-platinum: var(--color-ink);
+  --color-silver: var(--color-muted);
+  --color-nitro-amber: var(--color-accent);
+  --color-nitro-gold: var(--color-accent-bright);
+  --color-nitro-ember: var(--color-ember);
+  --color-nitro-cyan: var(--color-cyan);
+
+  /* Motion curves */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --nitro-abyss: var(--color-paper);
+  --nitro-midnight: var(--color-paper-2);
+  --nitro-gunmetal: var(--color-paper-3);
+  --nitro-steel: var(--color-paper-2);
+  --nitro-titanium: var(--color-rule);
+  --nitro-platinum: var(--color-ink);
+  --nitro-silver: var(--color-muted);
+  --nitro-amber: var(--color-accent);
+  --nitro-gold: var(--color-accent-bright);
+  --nitro-ember: var(--color-ember);
+  --nitro-cyan: var(--color-cyan);
+
+  --font-syne: var(--font-display);
+  --font-space: var(--font-body);
+  --font-mono-tech: var(--font-mono);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --nav-h: 72px;
+  --haptic-scale: 1;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-h: 64px;
+  }
+}
+
+/* Short desktop/laptop viewports & split panes (prevent pinned stage clipping) */
+@media (max-height: 700px) and (min-width: 1024px) {
+  :root {
+    --nav-h: 58px;
+  }
+}
+
+/* Compact short landscape viewports (phones & small tablets held sideways) */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --nav-h: 54px;
+  }
+
+  .nitro-heading-hero {
+    font-size: clamp(1.85rem, 6vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .nitro-wrap {
+    width: min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), 1320px);
+  }
+
+  [role="dialog"] > div {
+    max-height: 94dvh;
+    overflow-y: auto;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    color-scheme: dark;
+    caret-color: var(--color-accent);
+    scrollbar-color: var(--color-rule-strong) var(--color-paper);
+    scroll-behavior: auto;
+    overscroll-behavior-y: none;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  html.nitro-scroll-locked,
+  html.nitro-scroll-locked body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+
+  html.nitro-scroll-locked body {
+    padding-right: var(--nitro-scrollbar-comp, 0px);
+  }
+
+  html.nitro-scroll-locked header[data-fixed-header] {
+    padding-right: var(--nitro-scrollbar-comp, 0px);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 640px) {
+    body {
+      font-size: 15px;
+      line-height: 1.58;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--color-cyan) 30%, transparent);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================================================================
+   TYPOGRAPHY & LAYOUT UTILITIES
+   ============================================================================ */
+.font-syne,
+.font-orbitron {
+  font-family: var(--font-display);
+  font-synthesis-weight: none;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.font-space,
+.font-jakarta {
+  font-family: var(--font-body);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bold cinematic display tiers */
+.nitro-heading-hero {
+  font-size: clamp(2.85rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.nitro-heading-section {
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.nitro-wrap {
+  width: min(100% - 2 * clamp(16px, 4vw, 64px), 1320px);
+  margin-inline: auto;
+}
+
+/* Skip Link (4px grid padding) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 24px;
+  z-index: 120;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  transition: transform var(--dur-micro) var(--ease-snappy);
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+/* ============================================================================
+   MOTION PRIMITIVES — SHIMMER SWEEP & BORDER ORBIT
+   ============================================================================ */
+@keyframes nitro-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.nitro-shimmer-beam {
+  animation: nitro-shimmer-sweep 3.4s var(--ease-cinema) infinite;
+}
+
+.nitro-shimmer-host:hover .nitro-shimmer-beam,
+.nitro-shimmer-host:focus-visible .nitro-shimmer-beam {
+  animation-play-state: paused;
+}
+
+@keyframes nitro-border-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nitro-border-orbit {
+  animation: nitro-border-orbit 7.5s linear infinite;
+}
+
+.nitro-orbit-host:hover .nitro-border-orbit,
+.nitro-orbit-host:focus-visible .nitro-border-orbit {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   TACTILE BUTTONS & DRAWN ARROWS
+   ============================================================================ */
+.nitro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-micro) var(--ease-snappy),
+    background-color var(--dur-short) var(--ease-snappy),
+    border-color var(--dur-short) var(--ease-snappy),
+    color var(--dur-short) var(--ease-snappy);
+}
+
+.nitro-btn:active {
+  transform: translateY(1px);
+}
+
+.nitro-btn:disabled,
+.nitro-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nitro-btn:hover {
+    transform: translateY(-1px);
+  }
+  .nitro-btn:active {
+    transform: translateY(1px);
+  }
+}
+
+.nitro-btn--dark-outline {
+  background: color-mix(in oklch, var(--color-paper-2) 84%, transparent);
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-rule-strong);
+}
+
+.nitro-btn--dark-outline:hover {
+  background: var(--color-paper-3);
+  border-color: color-mix(in oklch, var(--color-cyan) 65%, transparent);
+  color: var(--color-ink);
+}
+
+/* Drawn micro-arrow (visible at rest; advances cleanly on hover/focus) */
+.m-arrow {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m-arrow__stem {
+  opacity: 0.85;
+  transform: scaleX(0.72);
+  transform-origin: 1px 50%;
+  transform-box: fill-box;
+  transition: opacity var(--dur-micro) var(--ease-snappy), transform var(--dur-micro) var(--ease-snappy);
+}
+
+.m-arrow__head {
+  transition: transform var(--dur-micro) var(--ease-snappy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover > .m-arrow .m-arrow__stem,
+  :is(a, button):focus-visible > .m-arrow .m-arrow__stem,
+  :is(a, button):hover .m-arrow .m-arrow__stem,
+  :is(a, button):focus-visible .m-arrow .m-arrow__stem {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  :is(a, button):hover > .m-arrow .m-arrow__head,
+  :is(a, button):focus-visible > .m-arrow .m-arrow__head,
+  :is(a, button):hover .m-arrow .m-arrow__head,
+  :is(a, button):focus-visible .m-arrow .m-arrow__head {
+    transform: translateX(2px);
+  }
+}
+
+/* Nav link underline animation */
+.nitro-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-snappy);
+}
+
+@media (min-width: 1280px) {
+  .nitro-nav-link {
+    font-size: 13.5px;
+  }
+}
+
+.nitro-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1.5px;
+  background: var(--color-cyan);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-short) var(--ease-cinema);
+}
+
+.nitro-nav-link:hover,
+.nitro-nav-link:focus-visible {
+  color: var(--color-ink);
+}
+
+.nitro-nav-link:hover::after,
+.nitro-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Photographic frame (imagery sits still; hairline border deepens on hover) */
+.m-zoom {
+  overflow: clip;
+  transition: border-color var(--dur-short) var(--ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-zoom:hover {
+    border-color: var(--color-rule-strong);
+  }
+}
+
+/* ============================================================================
+   PRESERVED MODAL & UTILITY ANIMATIONS (BookSlotModal / AvailableGamesPage)
+   ============================================================================ */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rail-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in.fade-in {
+  animation: rail-fade-in 240ms var(--ease-snappy) both;
+}
+
+@keyframes vr-haptic-burst {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(-2px, 1px, 0) rotate(-0.4deg); }
+  45% { transform: translate3d(2px, -1px, 0) rotate(0.4deg); }
+  75% { transform: translate3d(-1px, 0, 0) rotate(-0.15deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.vr-shake-burst {
+  animation: vr-haptic-burst 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes nitro-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.nitro-eq-bar-1 {
+  animation: nitro-eq-bar 1.05s ease-in-out infinite;
+}
+
+.nitro-eq-bar-2 {
+  animation: nitro-eq-bar 0.82s ease-in-out 0.18s infinite;
+}
+
+.nitro-eq-bar-3 {
+  animation: nitro-eq-bar 1.18s ease-in-out 0.34s infinite;
+}
+
+button:hover .nitro-eq-bar-1,
+button:hover .nitro-eq-bar-2,
+button:hover .nitro-eq-bar-3,
+button:focus-visible .nitro-eq-bar-1,
+button:focus-visible .nitro-eq-bar-2,
+button:focus-visible .nitro-eq-bar-3 {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   PS5 DUALSENSE TACTILE VISUAL MICRO-PHYSICS (DESKTOP & UNIVERSAL)
+   ============================================================================ */
+.haptic-trigger-engaged {
+  transform: translate3d(0, calc(1px * var(--haptic-scale)), 0)
+    scale(calc(1 - 0.018 * var(--haptic-scale))) !important;
+  transition: transform 65ms var(--ease-cinema) !important;
+}
+
+@keyframes haptic-recoil-light-kf {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  32% {
+    transform: translate3d(0, calc(1.2px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.016 * var(--haptic-scale)));
+  }
+  70% {
+    transform: translate3d(0, calc(-0.5px * var(--haptic-scale)), 0)
+      scale(calc(1 + 0.008 * var(--haptic-scale)));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes haptic-recoil-trigger-kf {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  24% {
+    transform: translate3d(0, calc(1.8px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.026 * var(--haptic-scale)));
+  }
+  58% {
+    transform: translate3d(0, calc(-1px * var(--haptic-scale)), 0)
+      scale(calc(1 + 0.014 * var(--haptic-scale)));
+  }
+  82% {
+    transform: translate3d(0, calc(0.4px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.004 * var(--haptic-scale)));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes haptic-recoil-heavy-kf {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  18% {
+    transform: translate3d(calc(-1.6px * var(--haptic-scale)), calc(1.2px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.024 * var(--haptic-scale)));
+  }
+  42% {
+    transform: translate3d(calc(1.6px * var(--haptic-scale)), calc(-1px * var(--haptic-scale)), 0)
+      scale(calc(1 + 0.014 * var(--haptic-scale)));
+  }
+  68% {
+    transform: translate3d(calc(-0.8px * var(--haptic-scale)), calc(0.5px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.006 * var(--haptic-scale)));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes haptic-recoil-error-kf {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(calc(-4px * var(--haptic-scale)), 0, 0);
+  }
+  38% {
+    transform: translate3d(calc(4px * var(--haptic-scale)), 0, 0);
+  }
+  58% {
+    transform: translate3d(calc(-2.5px * var(--haptic-scale)), 0, 0);
+  }
+  78% {
+    transform: translate3d(calc(1.8px * var(--haptic-scale)), 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes haptic-recoil-confirm-kf {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  22% {
+    transform: translate3d(0, calc(2px * var(--haptic-scale)), 0)
+      scale(calc(1 - 0.03 * var(--haptic-scale)));
+  }
+  54% {
+    transform: translate3d(0, calc(-1.5px * var(--haptic-scale)), 0)
+      scale(calc(1 + 0.022 * var(--haptic-scale)));
+  }
+  78% {
+    transform: translate3d(0, 0, 0) scale(calc(1 - 0.006 * var(--haptic-scale)));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.haptic-recoil-light {
+  animation: haptic-recoil-light-kf 135ms var(--ease-cinema) both;
+}
+
+.haptic-recoil-trigger {
+  animation: haptic-recoil-trigger-kf 195ms var(--ease-snappy) both;
+}
+
+.haptic-recoil-heavy {
+  animation: haptic-recoil-heavy-kf 240ms var(--ease-cinema) both;
+}
+
+.haptic-recoil-error {
+  animation: haptic-recoil-error-kf 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.haptic-recoil-confirm {
+  animation: haptic-recoil-confirm-kf 280ms var(--ease-snappy) both;
+}
+
+@keyframes haptic-pulse-ring-kf {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.98);
+    box-shadow: 0 0 0 1.5px var(--haptic-ring-color, color-mix(in oklch, var(--color-accent) 72%, transparent));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(calc(1 + 0.08 * var(--haptic-scale)), calc(1 + 0.22 * var(--haptic-scale)));
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.haptic-pulse-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+  animation: haptic-pulse-ring-kf 360ms var(--ease-snappy) forwards;
+}
+
+/* ============================================================================
+   DUAL-SURFACE GPU SKELETON SHIMMER (OBSIDIAN DARK & ADMIN LIGHT GRAPHITE)
+   ============================================================================ */
+@keyframes nitro-skeleton-sheen {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.nitro-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.065);
+  isolation: isolate;
+}
+
+.nitro-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.05) 65%,
+    transparent 100%
+  );
+  animation: nitro-skeleton-sheen 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.nitro-skeleton--light {
+  background-color: #efeff2;
+}
+
+.nitro-skeleton--light::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 35%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.35) 65%,
+    transparent 100%
+  );
+}
+
+/* ============================================================================
+   CONFIRMATION CELEBRATION (CONFETTI BURST + CHECK BADGE)
+   ============================================================================ */
+@keyframes nitro-celebrate-card {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+}
+
+@keyframes nitro-celebrate-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes nitro-celebrate-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes nitro-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -60px), 0) rotate(var(--rot, 180deg)) scale(0.9);
+  }
+}
+
+.nitro-celebrate-card {
+  animation: nitro-celebrate-card 1.55s var(--ease-cinema) forwards;
+  will-change: transform, opacity;
+}
+
+.nitro-celebrate-ring {
+  animation: nitro-celebrate-ring 0.85s var(--ease-cinema) forwards;
+  will-change: transform, opacity;
+}
+
+.nitro-celebrate-check {
+  animation: nitro-celebrate-check-pop 0.55s var(--ease-snappy) forwards;
+  will-change: transform, opacity;
+}
+
+.nitro-confetti-piece {
+  animation: nitro-confetti-burst 1.25s var(--ease-cinema) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes nitro-offer-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  36% {
+    transform: translate3d(6px, 0, 0);
+  }
+  54% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  72% {
+    transform: translate3d(3px, 0, 0);
+  }
+  88% {
+    transform: translate3d(-1px, 0, 0);
+  }
+}
+
+@keyframes nitro-offer-success-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.95);
+  }
+  32% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes nitro-mini-confetti {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.5);
+  }
+  16% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -44px), 0) rotate(var(--rot, 160deg)) scale(0.85);
+  }
+}
+
+@keyframes nitro-offer-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nitro-offer-shake {
+  animation: nitro-offer-shake 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.nitro-offer-success-pop {
+  animation: nitro-offer-success-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.nitro-mini-confetti {
+  animation: nitro-mini-confetti 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.nitro-offer-drawer-in {
+  animation: nitro-offer-drawer-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .vr-shake-burst,
+  :root:not([data-motion="full"]) .nitro-shimmer-beam,
+  :root:not([data-motion="full"]) .nitro-border-orbit,
+  :root:not([data-motion="full"]) .nitro-eq-bar-1,
+  :root:not([data-motion="full"]) .nitro-eq-bar-2,
+  :root:not([data-motion="full"]) .nitro-eq-bar-3,
+  :root:not([data-motion="full"]) .haptic-recoil-light,
+  :root:not([data-motion="full"]) .haptic-recoil-trigger,
+  :root:not([data-motion="full"]) .haptic-recoil-heavy,
+  :root:not([data-motion="full"]) .haptic-recoil-error,
+  :root:not([data-motion="full"]) .haptic-recoil-confirm,
+  :root:not([data-motion="full"]) .haptic-pulse-ring,
+  :root:not([data-motion="full"]) .nitro-celebrate-ring,
+  :root:not([data-motion="full"]) .nitro-celebrate-check,
+  :root:not([data-motion="full"]) .nitro-confetti-piece,
+  :root:not([data-motion="full"]) .nitro-offer-shake,
+  :root:not([data-motion="full"]) .nitro-offer-success-pop,
+  :root:not([data-motion="full"]) .nitro-mini-confetti,
+  :root:not([data-motion="full"]) .nitro-offer-drawer-in,
+  :root:not([data-motion="full"]) .nitro-skeleton::after {
+    animation: none !important;
+  }
+  :root:not([data-motion="full"]) .nitro-confetti-piece,
+  :root:not([data-motion="full"]) .nitro-mini-confetti,
+  :root:not([data-motion="full"]) .nitro-celebrate-ring {
+    opacity: 0;
+  }
+  :root:not([data-motion="full"]) .nitro-celebrate-check,
+  :root:not([data-motion="full"]) .nitro-offer-success-pop,
+  :root:not([data-motion="full"]) .nitro-offer-drawer-in {
+    opacity: 1;
+    transform: none;
+  }
+  :root:not([data-motion="full"]) .nitro-skeleton::after {
+    opacity: 0;
+  }
+  :root:not([data-motion="full"]) .haptic-trigger-engaged,
+  :root:not([data-motion="full"]) .nitro-btn:hover,
+  :root:not([data-motion="full"]) .nitro-btn:active {
+    transform: none !important;
+  }
+  :root:not([data-motion="full"]) .m-arrow__stem {
+    opacity: 1;
+    transform: none;
+  }
+  :root:not([data-motion="full"]) .nitro-exp-glow {
+    transition: none !important;
+  }
+}
+
+/* Luminance-matched exposure, contrast, saturation & restrained rim glow
+   Measured across opaque pixels so PS5, Racing & VR share unified cinema brightness:
+   - PS5 raw:    mean 0.315 | p90 0.656 | sat 0.600
+   - Racing raw: mean 0.277 | p90 0.564 | sat 0.621  (+13% brightness lift to match)
+   - VR raw:     mean 0.338 | p90 0.647 | sat 0.650  (-6% brightness & stronger sat tame) */
+.nitro-hero-bg-img {
+  filter: brightness(1.13) contrast(1.03) saturate(0.94);
+}
+
+.nitro-hero-title-shadow {
+  filter: drop-shadow(0 6px 24px color-mix(in oklch, var(--color-paper) 72%, transparent));
+}
+
+.nitro-hero-text-shadow {
+  text-shadow: 0 2px 12px color-mix(in oklch, var(--color-paper) 88%, transparent);
+}
+
+.nitro-exp-glow {
+  transition: filter 420ms var(--ease-cinema), transform 420ms var(--ease-cinema);
+  will-change: filter, transform;
+}
+
+.nitro-exp-glow-ps5 {
+  filter:
+    brightness(1.01) contrast(0.98) saturate(0.89)
+    drop-shadow(-8px 3px 16px color-mix(in oklch, var(--color-ember) 18%, transparent))
+    drop-shadow(8px -2px 18px color-mix(in oklch, var(--color-cyan) 18%, transparent))
+    drop-shadow(0 16px 24px color-mix(in oklch, black 44%, transparent));
+}
+
+.nitro-exp-glow-racing {
+  filter:
+    brightness(1.13) contrast(0.97) saturate(0.87)
+    drop-shadow(-8px 3px 16px color-mix(in oklch, var(--color-ember) 15%, transparent))
+    drop-shadow(10px -2px 18px color-mix(in oklch, var(--color-cobalt) 18%, transparent))
+    drop-shadow(0 16px 24px color-mix(in oklch, black 44%, transparent));
+}
+
+.nitro-exp-glow-vr {
+  filter:
+    brightness(0.94) contrast(1.02) saturate(0.83)
+    drop-shadow(-8px 3px 16px color-mix(in oklch, var(--color-accent) 14%, transparent))
+    drop-shadow(10px -2px 18px color-mix(in oklch, var(--color-cyan) 18%, transparent))
+    drop-shadow(0 16px 24px color-mix(in oklch, black 44%, transparent));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .nitro-exp-glow-ps5 {
+    filter:
+      brightness(1.03) contrast(0.98) saturate(0.91)
+      drop-shadow(-10px 4px 18px color-mix(in oklch, var(--color-ember) 22%, transparent))
+      drop-shadow(10px -3px 20px color-mix(in oklch, var(--color-cyan) 22%, transparent))
+      drop-shadow(0 18px 26px color-mix(in oklch, black 46%, transparent));
+  }
+  .group:hover .nitro-exp-glow-racing {
+    filter:
+      brightness(1.15) contrast(0.97) saturate(0.89)
+      drop-shadow(-10px 4px 18px color-mix(in oklch, var(--color-ember) 19%, transparent))
+      drop-shadow(12px -3px 20px color-mix(in oklch, var(--color-cobalt) 22%, transparent))
+      drop-shadow(0 18px 26px color-mix(in oklch, black 46%, transparent));
+  }
+  .group:hover .nitro-exp-glow-vr {
+    filter:
+      brightness(0.96) contrast(1.02) saturate(0.85)
+      drop-shadow(-10px 4px 18px color-mix(in oklch, var(--color-accent) 18%, transparent))
+      drop-shadow(12px -3px 20px color-mix(in oklch, var(--color-cyan) 22%, transparent))
+      drop-shadow(0 18px 26px color-mix(in oklch, black 46%, transparent));
+  }
+}
+
+/* Racing Simulator cutout-only enlargement (preserves native 3:2 ratio, transparency, centered origin, and rim glow) */
+.nitro-racing-cutout-scale {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  transform-origin: center center;
+}
+
+@media (min-width: 1024px) {
+  .nitro-racing-cutout-scale {
+    transform: scale(1.16);
+  }
+}
+
+@media (min-width: 1440px) {
+  .nitro-racing-cutout-scale {
+    transform: scale(1.18);
+  }
+}
+
+/* PS5 Gaming cutout-only enlargement (+5%, centered, preserves native 3:2 ratio, transparency & glow) */
+.nitro-ps5-cutout-scale {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  transform-origin: center center;
+  transform: scale(1.05);
+}
+
+/* VR Gaming cutout-only enlargement (+6% mobile uncropped / +8% tablet & desktop, centered, preserves native 3:2 ratio, transparency & glow) */
+.nitro-vr-cutout-scale {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  transform-origin: center center;
+  transform: scale(1.06);
+}
+
+@media (min-width: 640px) {
+  .nitro-vr-cutout-scale {
+    transform: scale(1.08);
+  }
+}
+
+
+

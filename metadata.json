@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix The Nitro Station – Gaming Adda",
+  "description": "ENTER THE GAME. OWN THE VICTORY. Premier gaming café in Hubli featuring PS5, Racing Simulators, VR Gaming, and Multiplayer setups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
