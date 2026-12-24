@@ -41,7 +41,7 @@ function buildUpcomingIstDates(todayIso: string, days: number): Array<{ dateStr:
     out.push({
       dateStr,
       dayShort: i === 0 ? 'Today' : i === 1 ? 'Tmrw' : dt.toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' }),
-      shortLabel: dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }),
+      shortLabel: formatDateIN(dateStr),
       isToday: i === 0,
     });
   }

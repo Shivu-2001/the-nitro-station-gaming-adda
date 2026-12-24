@@ -982,9 +982,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={onBackToWebsite}
-            title="Back to Website"
-            aria-label="Back to Website"
-            className="hidden sm:inline-flex h-9 w-9 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white text-[13px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer"
+            title="Open website (stay signed in)"
+            aria-label="Open website without signing out"
+            className="inline-flex h-9 w-9 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white text-[13px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900"
           >
             <Globe className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span className="hidden md:inline">Website</span>
@@ -1180,9 +1180,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             )}
           </nav>
 
-          {/* Quiet Desk Footer */}
-          <div className="border-t border-slate-200 px-4 py-3 text-xs text-slate-500">
-            Vidya Nagar · Hubballi desk
+          {/* Open Website Without Logging Out + Quiet Desk Footer */}
+          <div className="border-t border-slate-200 p-3 space-y-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSidebarOpen(false);
+                onBackToWebsite();
+              }}
+              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-[13px] font-medium text-[#0F172A] transition-colors duration-150 hover:border-slate-300 hover:bg-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Globe className="h-4 w-4 shrink-0 text-slate-600" strokeWidth={1.75} aria-hidden="true" />
+                <span className="truncate">Open website</span>
+              </span>
+              <span className="text-[11px] font-normal text-slate-500 whitespace-nowrap shrink-0">
+                Stay signed in
+              </span>
+            </button>
+            <div className="px-1 text-xs text-slate-500">
+              Vidya Nagar, Hubballi desk
+            </div>
           </div>
         </aside>
 

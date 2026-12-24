@@ -44,7 +44,7 @@ const HOP_BY_HOP_REQUEST_HEADERS = new Set([
 ]);
 
 function shouldProxyPath(pathname: string): boolean {
-  if (pathname === '/api' || pathname === '/ws') return true;
+  if (pathname === '/api' || pathname === '/ws' || pathname === '/ads.txt') return true;
   return PROXY_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 

@@ -62,9 +62,6 @@ Disallow: /
 User-agent: Meta-ExternalAgent
 Disallow: /
 
-User-agent: Meta-ExternalFetcher
-Disallow: /
-
 User-agent: Amazonbot
 Disallow: /
 

@@ -5,13 +5,13 @@ import { Request, Response, NextFunction } from 'express';
  * preview cards always receive the normal page markup and OpenGraph tags.
  */
 const ALLOWED_SEARCH_AND_PREVIEW_UA =
-  /\b(Googlebot|Google-InspectionTool|Mediapartners-Google|AdsBot-Google|Bingbot|bingpreview|DuckDuckBot|Slurp|Applebot(?!-Extended)|YandexBot|Baiduspider|WhatsApp|Instagram|Slackbot|Twitterbot|facebookexternalhit|LinkedInBot|TelegramBot|Discordbot|Pinterestbot)\b/i;
+  /\b(Googlebot|Google-InspectionTool|Mediapartners-Google|AdsBot-Google|Google-Read-Aloud|Storebot-Google|Bingbot|bingpreview|DuckDuckBot|Slurp|Applebot(?!-Extended)|YandexBot|Baiduspider|WhatsApp|Instagram|Meta-ExternalFetcher|Facebot|facebookcatalog|facebookexternalhit|Slackbot|Slack-ImgProxy|Twitterbot|LinkedInBot|TelegramBot|Discordbot|Pinterestbot|Pinterest|Snapchat|Viber|Line|Kakaotalk|SkypeUriPreview|Signal|Embedly|Iframely|OpenGraph|vkShare|Qwantify)\b/i;
 
 /**
  * Recognized AI training crawlers, LLM fetch agents, and automated HTTP scraping tools.
  */
 const AI_AND_SCRAPER_UA =
-  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|PerplexityBot|Perplexity-User|CCBot|Bytespider|ByteDance|FacebookBot|Meta-ExternalAgent|Meta-ExternalFetcher|Amazonbot|Applebot-Extended|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|Omgili|YouBot|DuckAssistBot|AI2Bot|Scrapy|HTTrack|SiteSucker|Teleport|WebCopier|EmailCollector|python-requests|python-urllib|aiohttp|httpx|curl|wget|Go-http-client|libwww-perl|Java\/|axios\/|node-fetch|undici|Playwright|Puppeteer|HeadlessChrome|PhantomJS)\b/i;
+  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|PerplexityBot|Perplexity-User|CCBot|Bytespider|ByteDance|FacebookBot|Meta-ExternalAgent|Amazonbot|Applebot-Extended|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|Omgili|YouBot|DuckAssistBot|AI2Bot|Scrapy|HTTrack|SiteSucker|Teleport|WebCopier|EmailCollector|python-requests|python-urllib|aiohttp|httpx|curl|wget|Go-http-client|libwww-perl|Java\/|axios\/|node-fetch|undici|Playwright|Puppeteer|HeadlessChrome|PhantomJS)\b/i;
 
 /**
  * Self-contained generic maintenance / holding HTML served to AI scrapers and

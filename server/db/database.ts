@@ -14447,6 +14447,16 @@ class CentralDatabase {
     };
   }
 
+  public getAdsTxtLine(): string | null {
+    this.ensureAdCollections();
+    const rawPublisherId = String(this.data.adMonetizationConfig?.publisherId || '').trim();
+    if (!this.isValidPublisherId(rawPublisherId)) {
+      return null;
+    }
+    const pubId = rawPublisherId.replace(/^ca-/, '');
+    return `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`;
+  }
+
   public adminGetAdsOverview(): AdminAdsOverview {
     this.ensureAdCollections();
     const config = this.data.adMonetizationConfig!;

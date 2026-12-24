@@ -65,6 +65,29 @@ export function sanitizePreviewImageUrl(raw?: string): string {
 }
 
 export function resolveRequestOrigin(req: Request): string {
+  const xfProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim();
+  const safeHost = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost) ? rawHost : '';
+  const hostnameOnly = safeHost.split(':')[0].toLowerCase();
+  const isLocalHost =
+    !hostnameOnly ||
+    hostnameOnly === 'localhost' ||
+    hostnameOnly === '127.0.0.1' ||
+    hostnameOnly === '::1';
+
+  // Prefer the actual public request host so custom domains (e.g. *.ai.studio) emit
+  // matching canonical, og:url, and og:image URLs instead of an internal Cloud Run host.
+  if (safeHost && !isLocalHost) {
+    const isHttpsHost =
+      xfProto === 'https' ||
+      req.secure ||
+      hostnameOnly.endsWith('.ai.studio') ||
+      hostnameOnly.endsWith('.run.app');
+    return `${isHttpsHost ? 'https' : 'http'}://${safeHost}`;
+  }
+
   const envUrl = String(process.env.APP_URL || '').trim().replace(/\/$/, '');
   if (envUrl) {
     try {
@@ -77,13 +100,8 @@ export function resolveRequestOrigin(req: Request): string {
     }
   }
 
-  const xfProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
   const proto = xfProto === 'https' || req.secure ? 'https' : 'http';
-  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000')
-    .split(',')[0]
-    .trim();
-  const safeHost = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost) ? rawHost : 'localhost:3000';
-  return `${proto}://${safeHost}`;
+  return `${proto}://${safeHost || 'localhost:3000'}`;
 }
 
 function toAbsoluteUrl(origin: string, urlOrPath: string): string {

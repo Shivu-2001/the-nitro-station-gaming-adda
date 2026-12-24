@@ -124,10 +124,10 @@ async function startServer() {
     }
 
     const scriptSrc = isProd
-      ? "script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://pagead2.googlesyndication.com"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://pagead2.googlesyndication.com";
+      ? "script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
 
-    // Content Security Policy preserving Google Fonts, Google Maps, QR data URLs, WebSockets, and iframe preview
+    // Content Security Policy preserving Google Fonts, Google Maps, Google AdSense, QR data URLs, WebSockets, and iframe preview
     const cspParts = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -138,8 +138,8 @@ async function startServer() {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' ws: wss: https://*.supabase.co wss://*.supabase.co https://maps.googleapis.com https://pagead2.googlesyndication.com",
-      "frame-src 'self' https://www.google.com https://maps.google.com https://googleads.g.doubleclick.net",
+      "connect-src 'self' ws: wss: https://*.supabase.co wss://*.supabase.co https://maps.googleapis.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
+      "frame-src 'self' https://www.google.com https://maps.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google",
       "media-src 'self' blob: data:",
       "worker-src 'self' blob:"
     ];
@@ -291,6 +291,19 @@ async function startServer() {
     res.status(404).send('Not Found');
   });
 
+  // Dynamically serve ads.txt only when a valid Google AdSense Publisher ID is configured in Admin
+  app.get('/ads.txt', (_req: Request, res: Response) => {
+    const adsTxtLine = db.getAdsTxtLine();
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (!adsTxtLine) {
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(404).send('Not Found');
+    }
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.status(200).send(adsTxtLine);
+  });
+
   // Always serve the 1200x630 social preview banner cleanly in both dev and production modes
   app.get('/og-preview.jpg', (_req: Request, res: Response) => {
     const publicOg = path.resolve(__dirname, 'public/og-preview.jpg');
@@ -312,7 +325,7 @@ async function startServer() {
   realtimeHub.init(httpServer);
 
   const isHtmlPageRequest = (req: Request): boolean => {
-    if (req.method !== 'GET') return false;
+    if (req.method !== 'GET' && req.method !== 'HEAD') return false;
     const p = req.path || '/';
     if (
       p.startsWith('/api') ||
@@ -502,7 +515,11 @@ async function startServer() {
         const template = fs.readFileSync(indexPath, 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, template);
         const injected = injectSeoMetaIntoHtml(transformed, req, db.getSettings());
-        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injected);
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+        if (req.method === 'HEAD') {
+          return res.end();
+        }
+        return res.send(injected);
       } catch (err) {
         next(err);
       }
@@ -517,7 +534,11 @@ async function startServer() {
       try {
         const template = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
         const injected = injectSeoMetaIntoHtml(template, req, db.getSettings());
-        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injected);
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+        if (req.method === 'HEAD') {
+          return res.end();
+        }
+        return res.send(injected);
       } catch (err) {
         next(err);
       }
