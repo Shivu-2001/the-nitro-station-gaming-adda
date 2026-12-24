@@ -6,9 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
-.wrangler/
-.dev.vars
-!.dev.vars.example
 data/nitro_station_db.json
 data/database.json
 data/backups/

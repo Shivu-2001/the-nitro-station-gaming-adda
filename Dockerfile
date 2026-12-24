@@ -1,6 +1,6 @@
 # Production Dockerfile for The Nitro Station – Gaming Adda (Node.js 22 + Express 5)
 # Supports native addons (`sharp`, `@node-rs/argon2`), `ws` WebSockets, SSE, and Supabase sync.
-# Suitable for Cloudflare Containers, Google Cloud Run, Fly.io, Render, Railway, or VPS hosting.
+# Suitable for Google Cloud Run, Fly.io, Render, Railway, or VPS hosting.
 
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app

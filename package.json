@@ -9,12 +9,7 @@
     "start": "tsx server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit",
-    "cf:build": "npm run build",
-    "cf:dev": "npm run build && npx --yes wrangler@latest dev",
-    "cf:check": "npx --yes wrangler@latest deploy --dry-run",
-    "cf:deploy": "npm run build && npx --yes wrangler@latest deploy",
-    "cf:typecheck": "tsc --noEmit"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
