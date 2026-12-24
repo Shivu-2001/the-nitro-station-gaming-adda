@@ -11,7 +11,7 @@ const ALLOWED_SEARCH_AND_PREVIEW_UA =
  * Recognized AI training crawlers, LLM fetch agents, and automated HTTP scraping tools.
  */
 const AI_AND_SCRAPER_UA =
-  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|PerplexityBot|Perplexity-User|CCBot|Bytespider|ByteDance|FacebookBot|Meta-ExternalAgent|Amazonbot|Applebot-Extended|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|Omgili|YouBot|DuckAssistBot|AI2Bot|Scrapy|HTTrack|SiteSucker|Teleport|WebCopier|EmailCollector|python-requests|python-urllib|aiohttp|httpx|curl|wget|Go-http-client|libwww-perl|Java\/|axios\/|node-fetch|undici|Playwright|Puppeteer|HeadlessChrome|PhantomJS)\b/i;
+  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|PerplexityBot|Perplexity-User|CCBot|Bytespider|ByteDance|FacebookBot|Meta-ExternalAgent|Amazonbot|Applebot-Extended|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|Omgili|YouBot|DuckAssistBot|AI2Bot|Scrapy|HTTrack|SiteSucker|Teleport|WebCopier|EmailCollector)\b/i;
 
 /**
  * Self-contained generic maintenance / holding HTML served to AI scrapers and

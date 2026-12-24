@@ -515,7 +515,9 @@ async function startServer() {
         const template = fs.readFileSync(indexPath, 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, template);
         const injected = injectSeoMetaIntoHtml(transformed, req, db.getSettings());
-        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.status(200)
+          .setHeader('Content-Type', 'text/html; charset=utf-8')
+          .setHeader('Cache-Control', 'public, max-age=300');
         if (req.method === 'HEAD') {
           return res.end();
         }
@@ -534,7 +536,9 @@ async function startServer() {
       try {
         const template = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
         const injected = injectSeoMetaIntoHtml(template, req, db.getSettings());
-        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.status(200)
+          .setHeader('Content-Type', 'text/html; charset=utf-8')
+          .setHeader('Cache-Control', 'public, max-age=300');
         if (req.method === 'HEAD') {
           return res.end();
         }

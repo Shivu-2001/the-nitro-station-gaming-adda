@@ -4,7 +4,7 @@ import { BusinessSettings } from '../../shared/types';
 export const DEFAULT_PREVIEW_TITLE = 'The Nitro Station – Gaming Adda | Hubballi';
 export const DEFAULT_PREVIEW_DESCRIPTION =
   'PS5 lounges, direct-drive racing simulator, and room-scale VR arena at Channamma Arcade, Vidya Nagar, Hubballi. Sessions from ₹120 an hour. Open daily from 11:00 AM.';
-export const DEFAULT_OG_IMAGE_PATH = '/og-preview.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/og-preview.jpg?v=2';
 
 const LEGACY_SEED_TITLES = new Set([
   'The Nitro Station – Gaming Adda | Hubli',
@@ -26,7 +26,8 @@ export function normalizeLegacyPreviewDefaults(settings?: Partial<BusinessSettin
     !rawTitle || LEGACY_SEED_TITLES.has(rawTitle) ? DEFAULT_PREVIEW_TITLE : rawTitle;
   const metaDescription =
     !rawDesc || LEGACY_SEED_DESCRIPTIONS.has(rawDesc) ? DEFAULT_PREVIEW_DESCRIPTION : rawDesc;
-  const ogImageUrl = sanitizePreviewImageUrl(settings?.ogImageUrl);
+  const rawOg = sanitizePreviewImageUrl(settings?.ogImageUrl);
+  const ogImageUrl = rawOg === '/og-preview.jpg' ? DEFAULT_OG_IMAGE_PATH : rawOg;
   return { websiteTitle, metaDescription, ogImageUrl };
 }
 

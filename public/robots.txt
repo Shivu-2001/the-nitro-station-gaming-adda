@@ -26,6 +26,30 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
 User-agent: GPTBot
 Disallow: /
 
